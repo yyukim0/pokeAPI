@@ -25,7 +25,8 @@ async def move(body: AITurnRequest):
   Recebe o estado completo de um turno da partida e devolve a jogada escolhida.
   """
   # para simular um tempo de resposta mais realista, vou adicionar um delay aqui
-  await asyncio.sleep(random.choice([1.0, 1.5, 2, 2.5, 3]))
+  await asyncio.sleep(0.2)
+  
   if body.turn_phase == TurnPhase.SETUP:
     return choose_setup(body.board)
   else:
